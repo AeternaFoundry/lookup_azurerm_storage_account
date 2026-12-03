@@ -16,6 +16,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.storage_account_lookup : (
+        can(regex("\\A([a-z0-9]{3,24})\\z", v.name))
+      )
+    ])
+    error_message = "can only consist of lowercase letters and numbers, and must be between 3 and 24 characters long"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.storage_account_lookup : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -37,6 +45,13 @@ EOT
     ])
     error_message = "[from resourcegroups.ValidateName: invalid when len(value) == 0]"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.storage_account_lookup : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
 }
 
