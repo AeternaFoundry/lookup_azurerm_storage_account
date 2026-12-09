@@ -213,6 +213,10 @@ output "storage_account_lookup_primary_web_microsoft_host" {
   description = "Map of primary_web_microsoft_host values across all storage_account_lookup, keyed the same as var.storage_account_lookup"
   value       = { for k, v in data.azurerm_storage_account.storage_account_lookup : k => v.primary_web_microsoft_host if v.primary_web_microsoft_host != null && length(v.primary_web_microsoft_host) > 0 }
 }
+output "storage_account_lookup_public_network_access" {
+  description = "Map of public_network_access values across all storage_account_lookup, keyed the same as var.storage_account_lookup"
+  value       = { for k, v in data.azurerm_storage_account.storage_account_lookup : k => v.public_network_access if v.public_network_access != null && length(v.public_network_access) > 0 }
+}
 output "storage_account_lookup_queue_encryption_key_type" {
   description = "Map of queue_encryption_key_type values across all storage_account_lookup, keyed the same as var.storage_account_lookup"
   value       = { for k, v in data.azurerm_storage_account.storage_account_lookup : k => v.queue_encryption_key_type if v.queue_encryption_key_type != null && length(v.queue_encryption_key_type) > 0 }

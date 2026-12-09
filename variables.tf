@@ -6,12 +6,17 @@ Required:
     - resource_group_name
 Optional:
     - min_tls_version
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name                = string
     resource_group_name = string
     min_tls_version     = optional(string)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
